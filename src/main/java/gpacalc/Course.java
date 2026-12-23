@@ -3,9 +3,8 @@ package gpacalc;
 import java.util.Map;
 
 public class Course {
-    private static final Map<String, Double> GRADE_POINTS = Map.of(
-            "A+", 4.5, "A0", 4.0, "B+", 3.5, "B0", 3.0,
-            "C+", 2.5, "C0", 2.0, "D+", 1.5, "D0", 1.0, "F", 0.0);
+    private static final Map<String, Double> GRADE_POINTS = Map.of(     //key, value = 파이썬 dict
+            "A+", 4.5, "A0", 4.0, "B+", 3.5, "B0", 3.0,  "C+", 2.5, "C0", 2.0, "D+", 1.5, "D0", 1.0, "F", 0.0);
 
     private final String type;
     private final String name;
@@ -22,14 +21,6 @@ public class Course {
         this.grade = grade;
     }
 
-    public static Course from(String type, String text) {
-        String[] parts = text.split("-");
-        if (parts.length != 3) {
-            throw new IllegalArgumentException("과목명-학점-성적 형식으로 입력해야 합니다.");
-        }
-        int credit = Integer.parseInt(parts[1]);
-        return new Course(type, parts[0], credit, parts[2]);
-    }
 
     public String describe() {
         return "[" + type + "] " + name + "," + credit + "," + grade;
@@ -57,7 +48,7 @@ public class Course {
 
     // 예외 처리 (10자리 + 공백만으로 구성)
     private static void validateName(String name) {
-        if (name.isBlank() || name.length() > 10 || name.isEmpty()) {
+        if (name.isBlank() || name.length() > 10) {
             throw new IllegalArgumentException("과목 명은 10자리 이내이며 공백만으로 구성되면 안됨.");
 
         }

@@ -9,12 +9,12 @@ public class Application {
 
 //        System.out.println("전공 과목명과 이수학점, 평점을 입력해주세요(예시: 프로그래밍언어론-3-A+,소프트웨어공학-3-B+):");
 //        String majorInput = Console.readLine();
-        String majorInput = InputView.readMajorCourses();
+        String majorInput = Input.readMajorCourses();
         addCourses(courses, "전공", majorInput);
 
 //        System.out.println("교양 과목명과 이수학점, 평점을 입력해주세요(예시: 선형대수학-3-C0,인간관계와자기성장-3-P):");
 //        String electiveInput = Console.readLine();
-        String electiveInput = InputView.readElectiveCourses();
+        String electiveInput = Input.readElectiveCourses();
         addCourses(courses, "교양", electiveInput);
 
         Courses allCourses = new Courses(courses);      //이 줄이 없으면 calculateEarnedCredits()를 부를 객체가 없음!! (매우 중요)
@@ -23,7 +23,7 @@ public class Application {
 //        for (Course course : courses) {
 //            System.out.println(course.describe());
 //        }
-        OutputView.printCourses(courses);
+        Output.printCourses(courses);
 
 //        System.out.println("<취득학점>");
 //        System.out.println(calculateEarnedCredits(courses) + "학점");
@@ -35,23 +35,30 @@ public class Application {
 //        System.out.println(String.format("%.2f", calculateGpa(filterMajor(courses))) + " / 4.5");
 //        int earnedCredits = calculateEarnedCredits(courses);
         int earnedCredits = allCourses.calculateEarnedCredits();        //얘도 같이 바꿔야함 아래도
-        OutputView.printEarnedCredits(earnedCredits);
+        Output.printEarnedCredits(earnedCredits);
 
 //        double gpa = calculateGpa(courses);
         double gpa = allCourses.calculateGpa();
-        OutputView.printGpa(gpa);
+        Output.printGpa(gpa);
 
 //        double majorGpa = calculateGpa(filterMajor(courses));
 //        Courses majorCourses = new Courses(filterMajor(courses));
         Courses majorCourses = allCourses.filterMajor();
         double majorGpa = majorCourses.calculateGpa();
-        OutputView.printMajorGpa(majorGpa);
+        Output.printMajorGpa(majorGpa);
 
     }
 
     private static void addCourses(List<Course> courses, String type, String input) {
         for (String text : input.split(",")) {
-            courses.add(Course.from(type, text));
+            String[] parts = text.split("-");
+            if (parts.length != 3) {
+                throw new IllegalArgumentException("과목명-학점-성적 형식으로 입력해야 합니다.");
+            }
+            String name = parts[0];
+            int credit = Integer.parseInt(parts[1]);
+            String grade = parts[2];
+            courses.add(new Course(type, name, credit, grade));
         }
     }
 

@@ -2,7 +2,7 @@ package gpacalc;
 
 import camp.nextstep.edu.missionutils.Console;
 
-public class InputView {
+public class Input {
     public static String readMajorCourses(){
         System.out.println("전공 과목명과 이수학점, 평점을 입력해주세요(예시: 프로그래밍언어론-3-A+,소프트웨어공학-3-B+):");
         return Console.readLine();

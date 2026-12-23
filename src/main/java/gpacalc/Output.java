@@ -2,7 +2,7 @@ package gpacalc;
 
 import java.util.List;
 
-public class OutputView {
+public class Output {
     public static void printCourses(List<Course> courses){      //매개변수. 부를때 넘겨받아서 courses로 넣음.
         System.out.println("<과목 목록>");
         for (Course course:courses){
