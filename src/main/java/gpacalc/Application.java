@@ -86,7 +86,7 @@ public class Application {
         System.out.println(allCredit + "학점");
 
         
-        //전공 학점 계산
+        //전공 학점 계산용
         double majorTotalGrade = 0.0;
         int majorTotalCredit = 0;
 
@@ -95,7 +95,7 @@ public class Application {
             majorTotalCredit += majorsCourses[i].calculateCreditForGPA();
         }
 
-        //교양 학점 계산
+        //교양 학점 계산용
         double generalTotalGrade = 0.0;
         int generalTotalCredit = 0;
 
@@ -119,79 +119,3 @@ public class Application {
 }
 
 
-
-
-
-/*
-
-            System.out.println("교양 과목명과 이수학점, 평점을 입력해주세요(예시: 선형대수학-3-C0,인간관계와자기성장-3-P):");
-
-        String general = sc.nextLine();
-
-        String[] generalSubjects = major.split(",");
-
-
-
-        System.out.println("<과목 목록>");
-
-        for (int i = 0; i < generalSubjects.length; i++) {
-            String[] majorSubjectCreditGrade = generalSubjects[i].split("-");
-
-
-            System.out.printf("%s,%s,%s\n", majorSubjectCreditGrade[0], majorSubjectCreditGrade[1],majorSubjectCreditGrade[2]);
-        }
-
-
-        System.out.println("<취득 학점>");
-
-        for (int i = 0; i < generalSubjects.length; i++) {
-            String[] majorSubjectCreditGrade = generalSubjects[i].split("-");
-
-            allCredit += Integer.parseInt(majorSubjectCreditGrade[1]);
-
-        }
-        System.out.printf("%d학점\n", allCredit);
-
-        double totalGrade = 0.0;
-        int subjectCount = 0;
-
-        for (int i = 0; i < generalSubjects.length; i++) {
-            String[] majorSubjectCreditGrade = generalSubjects[i].split("-");
-
-            double grade = 0.0;
-
-            if (majorSubjectCreditGrade[2].equals("A+")) {
-                grade = 4.5;
-            } else if (majorSubjectCreditGrade[2].equals("A0")) {
-                grade = 4.0;
-            } else if (majorSubjectCreditGrade[2].equals("B+")) {
-                grade = 3.5;
-            } else if (majorSubjectCreditGrade[2].equals("B0")) {
-                grade = 3.0;
-            } else if (majorSubjectCreditGrade[2].equals("C+")) {
-                grade = 2.5;
-            } else if (majorSubjectCreditGrade[2].equals("C0")) {
-                grade = 2.0;
-            } else if (majorSubjectCreditGrade[2].equals("D+")) {
-                grade = 1.5;
-            } else if (majorSubjectCreditGrade[2].equals("D0")) {
-                grade = 1.0;
-            } else if (majorSubjectCreditGrade[2].equals("F")) {
-                grade = 0.0;
-            }
-
-            if (!majorSubjectCreditGrade[2].equals("P") &&
-                    !majorSubjectCreditGrade[2].equals("NP")) {
-
-                totalGrade += grade;
-                subjectCount++;
-            }
-        }
-
-        double average = totalGrade / subjectCount;
-
-        System.out.printf("<평점 평균>\n");
-        System.out.printf("%.2f\n", average);
-    }
-}
-*/
